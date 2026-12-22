@@ -1,0 +1,134 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Компасы — ПК-клуб
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-mark">✦</span>
+                КОМПАСЫ
+            </a>
+
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">
+                    Главная
+                </a>
+
+                <a href="{% url 'computer_list' %}">
+                    Компьютеры
+                </a>
+
+                <a href="{% url 'food_menu' %}">
+                    Меню
+                </a>
+
+                <a href="{% url 'review_list' %}">
+                    Отзывы
+                </a>
+
+                {% if user.is_authenticated %}
+                    <a
+                        href="{% url 'profile' %}"
+                        class="profile-link"
+                    >
+                        Личный кабинет
+                    </a>
+
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        class="logout-form"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="nav-link-button"
+                        >
+                            Выйти
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        Войти
+                    </a>
+
+                    <a
+                        href="{% url 'register' %}"
+                        class="nav-button"
+                    >
+                        Регистрация
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% if messages %}
+            <div class="container messages-container">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a
+                    href="{% url 'home' %}"
+                    class="logo footer-logo"
+                >
+                    <span class="logo-mark">✦</span>
+                    КОМПАСЫ
+                </a>
+
+                <p>
+                    Играй в правильном направлении.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'computer_list' %}">
+                    Забронировать ПК
+                </a>
+
+                <a href="{% url 'food_menu' %}">
+                    Меню клуба
+                </a>
+
+                <a href="{% url 'review_list' %}">
+                    Отзывы
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

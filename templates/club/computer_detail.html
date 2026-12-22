@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ computer.name }} — Компасы
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="panel">
+            <p class="section-kicker">
+                ПОДРОБНОСТИ КОМПЬЮТЕРА
+            </p>
+
+            <h1>
+                {{ computer.name }}
+            </h1>
+
+            <p>
+                Процессор:
+                {{ computer.processor }}
+            </p>
+
+            <p>
+                Видеокарта:
+                {{ computer.gpu }}
+            </p>
+
+            <p>
+                Оперативная память:
+                {{ computer.ram }}
+            </p>
+
+            <p>
+                Монитор:
+                {{ computer.monitor }}
+            </p>
+
+            <p>
+                Цена:
+                {{ computer.price_per_hour }} ₽ / час
+            </p>
+
+            {% if user.is_authenticated %}
+                <h2>Забронировать</h2>
+
+                <form
+                    method="post"
+                    action="{% url 'create_booking' computer.id %}"
+                >
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button
+                        class="button"
+                        type="submit"
+                    >
+                        Забронировать
+                    </button>
+                </form>
+            {% else %}
+                <p>
+                    Чтобы забронировать компьютер,
+                    нужно войти в аккаунт.
+                </p>
+
+                <a
+                    class="button"
+                    href="{% url 'login' %}"
+                >
+                    Войти
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

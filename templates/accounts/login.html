@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Компасы{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="panel">
+        <p class="section-kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1>С возвращением</h1>
+        <p class="section-heading">
+            Войди, чтобы бронировать компьютеры и заказывать еду.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="form-error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button class="button" type="submit">
+                Войти в аккаунт
+            </button>
+        </form>
+
+        <p class="auth-note">
+            Нет аккаунта?
+            <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

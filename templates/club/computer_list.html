@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Каталог ПК — Компасы
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section-kicker">
+            ИГРОВЫЕ МЕСТА
+        </p>
+
+        <h1>
+            Выбери свой компьютер
+        </h1>
+
+        <p>
+            Сравни характеристики, цены и забронируй
+            удобное игровое место.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container computer-grid">
+
+        {% for computer in computers %}
+
+            <article class="computer-card">
+
+                <div class="computer-image">
+                    ⌁
+                </div>
+
+                <div class="computer-content">
+
+                    <div class="card-topline">
+
+                        {% if computer.zone %}
+                            <span class="badge">
+                                {{ computer.zone.name }}
+                            </span>
+                        {% else %}
+                            <span class="badge">
+                                Игровая зона
+                            </span>
+                        {% endif %}
+
+                        <span
+                            class="status status-{{ computer.status }}"
+                        >
+                            {{ computer.get_status_display }}
+                        </span>
+                    </div>
+
+                    <h2>
+                        {{ computer.name }}
+                    </h2>
+
+                    <ul class="spec-list">
+                        <li>
+                            <strong>Процессор:</strong>
+                            {{ computer.processor }}
+                        </li>
+
+                        <li>
+                            <strong>Видеокарта:</strong>
+                            {{ computer.gpu }}
+                        </li>
+
+                        <li>
+                            <strong>Память:</strong>
+                            {{ computer.ram }}
+                        </li>
+
+                        <li>
+                            <strong>Монитор:</strong>
+                            {{ computer.monitor }}
+                        </li>
+                    </ul>
+
+                    <p class="price">
+                        {{ computer.price_per_hour }} ₽
+                        <small>/ час</small>
+                    </p>
+
+                    <a
+                        class="button"
+                        href="{% url 'computer_detail' computer.id %}"
+                    >
+                        Подробнее и бронь
+                    </a>
+                </div>
+            </article>
+
+        {% empty %}
+
+            <div class="panel">
+                <h2>
+                    Компьютеры пока не добавлены
+                </h2>
+
+                <p>
+                    Добавь компьютер через админ-панель.
+                </p>
+
+                <a
+                    class="button"
+                    href="/admin/"
+                >
+                    Открыть админ-панель
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+{% endblock %}

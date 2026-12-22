@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Меню — Компасы{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section-kicker">МЕНЮ КЛУБА</p>
+        <h1>Еда и напитки во время игры</h1>
+        <p>
+            Выбирай позиции, указывай количество и оплачивай заказ
+            с баланса.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'create_food_order' %}">
+                {% csrf_token %}
+
+                {% for category in categories %}
+                    <div class="section-heading">
+                        <h2>{{ category.name }}</h2>
+                    </div>
+
+                    <div class="menu-grid">
+                        {% for item in category.items.all %}
+                            {% if item.is_available %}
+                                <article class="menu-card">
+                                    <div class="computer-image">
+                                        {% if category.name == "Напитки" %}
+                                            ☕
+                                        {% elif category.name == "Снеки" %}
+                                            ◈
+                                        {% else %}
+                                            ◉
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="menu-card-content">
+                                        <h3>{{ item.name }}</h3>
+                                        <p>{{ item.description }}</p>
+
+                                        <div class="menu-price-row">
+                                            <span class="price">
+                                                {{ item.price }} ₽
+                                            </span>
+
+                                            <input
+                                                class="quantity-input"
+                                                type="number"
+                                                name="quantity_{{ item.id }}"
+                                                min="0"
+                                                value="0"
+                                            >
+                                        </div>
+                                    </div>
+                                </article>
+                            {% endif %}
+                        {% empty %}
+                            <p>В этой категории пока нет позиций.</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div style="margin-top: 30px;">
+                    <button class="button" type="submit">
+                        Оформить заказ
+                    </button>
+                </div>
+            </form>
+        {% else %}
+            <div class="panel">
+                <h2>Войди, чтобы оформить заказ</h2>
+                <p>
+                    Меню можно посмотреть без регистрации,
+                    но для покупки нужен личный кабинет.
+                </p>
+                <a class="button" href="{% url 'login' %}">
+                    Войти
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

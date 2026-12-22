@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Отзывы — Компасы{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section-kicker">ОТЗЫВЫ ИГРОКОВ</p>
+        <h1>Что говорят гости</h1>
+        <p>
+            Поделись впечатлениями после посещения клуба.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if user.is_authenticated %}
+            <div class="panel" style="margin-bottom: 30px;">
+                <h2>Оставить отзыв</h2>
+
+                <form method="post" action="{% url 'create_review' %}">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                        </div>
+                    {% endfor %}
+
+                    <button class="button" type="submit">
+                        Опубликовать отзыв
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="panel" style="margin-bottom: 30px;">
+                <p>
+                    Чтобы оставить отзыв, сначала
+                    <a href="{% url 'login' %}">войди в аккаунт</a>.
+                </p>
+            </div>
+        {% endif %}
+
+        <div class="review-grid">
+            {% for review in reviews %}
+                <article class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">
+                            {{ review.user.username }}
+                        </span>
+
+                        <span class="stars">
+                            {% for number in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+
+                    <p>{{ review.text }}</p>
+
+                    <small>
+                        {{ review.created_at|date:"d.m.Y H:i" }}
+                    </small>
+                </article>
+            {% empty %}
+                <div class="panel">
+                    <p>
+                        Отзывов пока нет. Стань первым!
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

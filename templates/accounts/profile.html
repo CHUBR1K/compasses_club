@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — Компасы{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section-kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1>Привет, {{ user.username }}</h1>
+        <p>Здесь находятся твой баланс и бронирования.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container account-grid">
+        <article class="balance-card">
+            <span class="balance-label">ТЕКУЩИЙ БАЛАНС</span>
+
+            <div class="balance-amount">
+                {{ balance }} ₽
+            </div>
+
+            <form method="post" action="{% url 'top_up_balance' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="amount">????? ??????????</label>
+
+                    <input
+                        id="amount"
+                        type="number"
+                        name="amount"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <button class="button" type="submit">
+                    ?????????
+                </button>
+            </form>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Мои бронирования</h2>
+
+        {% for booking in bookings %}
+            <article class="panel">
+                <h3>{{ booking.computer.name }}</h3>
+
+                <p>
+                    Начало:
+                    {{ booking.start_time|date:"d.m.Y H:i" }}
+                </p>
+
+                <p>
+                    Окончание:
+                    {{ booking.end_time|date:"d.m.Y H:i" }}
+                </p>
+
+                <p>Стоимость: {{ booking.total_price }} ₽</p>
+                <p>Статус: {{ booking.get_status_display }}</p>
+
+                {% if booking.status == "active" %}
+                    <form
+                        method="post"
+                        action="{% url 'cancel_booking' booking.id %}"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            class="button button-danger"
+                            type="submit"
+                        >
+                            Отменить
+                        </button>
+                    </form>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Бронирований пока нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

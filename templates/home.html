@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Компасы — ПК-клуб{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="hero-badge">✦ ПК-КЛУБ НОВОГО ПОКОЛЕНИЯ</span>
+
+            <h1>
+                Играй<br>
+                <span class="gradient-text">в правильном</span><br>
+                направлении
+            </h1>
+
+            <p class="hero-description">
+                «Компасы» — место, где мощные компьютеры,
+                комфортная атмосфера и настоящая игровая энергия
+                собираются в одной точке.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="button" href="{% url 'computer_list' %}">
+                    Забронировать ПК
+                </a>
+
+                <a class="button button-secondary" href="{% url 'food_menu' %}">
+                    Посмотреть меню
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="glow-circle"></div>
+
+            <div class="pc-illustration">
+                <div class="monitor">
+                    <div class="monitor-screen">КОМПАСЫ</div>
+                </div>
+
+                <div class="pc-case">
+                    <div class="pc-light"></div>
+                    <div class="pc-lines"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-heading center">
+            <p class="section-kicker">ВСЁ ДЛЯ ИГРЫ</p>
+            <h2>Клуб, в который хочется возвращаться</h2>
+            <p>
+                Управляй всем в одном личном кабинете:
+                от бронирования компьютера до заказа еды.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">▣</div>
+                <h3>Мощные компьютеры</h3>
+                <p>
+                    Подберём игровой ПК под любые задачи —
+                    от соревновательных игр до тяжёлых проектов.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">◷</div>
+                <h3>Бронирование онлайн</h3>
+                <p>
+                    Выбирай место и удобное время без звонков
+                    и ожидания ответа администратора.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">₽</div>
+                <h3>Личный баланс</h3>
+                <p>
+                    Пополняй счёт, оплачивай игровое время
+                    и следи за историей операций.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">☕</div>
+                <h3>Еда и напитки</h3>
+                <p>
+                    Заказывай снеки и напитки прямо во время
+                    игровой сессии.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <strong>24/7</strong>
+                <span>работаем для игроков</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>144+</strong>
+                <span>герц на мониторах</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>RTX</strong>
+                <span>современная графика</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>1 клик</strong>
+                <span>до бронирования</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
